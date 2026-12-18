@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172c55">
+  <meta name="description" content="Small-batch ice cream made fresh every day in Escalante City, with carabao milk, coconut and fruit from Negros farms.">
+  <title>JONMELT Creamery | Creamy. Melty. Happy Ka Gyud!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #172c55;
+      --pink: #e83f79;
+      --blush: #fce7ef;
+      --mint: #ddf3e5;
+      --cream: #fff7eb;
+      --peach: #f5d6a5;
+      --ink: #28334a;
+      --muted: #707b8c;
+      --line: #e9e9e5;
+      --white: #fff;
+      --shadow: 0 12px 32px rgb(23 44 85 / 9%);
+      --serif: "DM Serif Display", Georgia, serif;
+      --sans: Inter, "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fffdfa;
+      font: 16px/1.65 var(--sans);
+    }
+    body, button, input, select, textarea { font-family: var(--sans); }
+    img { display: block; max-width: 100%; }
+    a { color: var(--pink); text-decoration: none; }
+    button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; }
+    h1, h2, h3, h4 {
+      margin: 0;
+      color: var(--navy);
+      font-family: var(--serif);
+      font-weight: 400;
+      letter-spacing: -.025em;
+      line-height: 1.15;
+    }
+    p { margin: 0 0 1rem; }
+    .wrap { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
+    .section { padding: 82px 0; }
+    .section-heading { max-width: 700px; margin: 0 auto 34px; text-align: center; }
+    .section-heading h2 { margin: 8px 0 11px; font-size: clamp(2.1rem, 4vw, 3rem); }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .eyebrow {
+      display: inline-block;
+      color: var(--pink);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .btn {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 23px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--pink);
+      box-shadow: 0 7px 18px rgb(232 63 121 / 19%);
+      color: var(--white);
+      cursor: pointer;
+      font-size: .9rem;
+      font-weight: 700;
+      line-height: 1.2;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgb(23 44 85 / 16%); }
+    .btn-dark { background: var(--navy); box-shadow: 0 7px 18px rgb(23 44 85 / 15%); }
+    .btn-outline { border: 1px solid #dfe3e9; background: var(--white); box-shadow: none; color: var(--navy); }
+    .btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #f1a2bc;
+      outline-offset: 3px;
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      background: rgb(255 255 255 / 97%);
+      box-shadow: 0 5px 24px rgb(23 44 85 / 7%);
+      backdrop-filter: blur(12px);
+    }
+    .nav-wrap { display: flex; min-height: 96px; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: block; flex: 0 0 auto; width: 194px; }
+    .brand img { width: 100%; height: auto; }
+    .main-nav { display: flex; align-items: center; gap: 3px; }
+    .main-nav a {
+      padding: 9px 12px;
+      border-radius: 999px;
+      color: var(--navy);
+      font-size: .88rem;
+      font-weight: 600;
+      transition: background .2s ease, color .2s ease;
+    }
+    .main-nav a:hover, .main-nav a[aria-current="location"] { background: var(--blush); color: var(--pink); }
+    .main-nav .nav-flavours { background: var(--pink); color: var(--white); padding-inline: 17px; }
+    .main-nav .nav-flavours:hover { background: #cf2e67; color: var(--white); }
+    .menu-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--navy);
+      cursor: pointer;
+      font-size: 1.3rem;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 570px;
+      display: grid;
+      align-items: center;
+      background: linear-gradient(112deg, #fae5eb 0%, var(--cream) 52%, var(--mint) 100%);
+    }
+    .hero::before, .hero::after {
+      position: absolute;
+      content: "";
+      border: 1px solid rgb(23 44 85 / 7%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::before { top: -155px; right: 3%; width: 400px; height: 400px; }
+    .hero::after { right: 16%; bottom: -180px; width: 350px; height: 350px; }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.12fr .88fr;
+      align-items: center;
+      gap: 50px;
+      padding-block: 54px;
+    }
+    .hero-copy { max-width: 660px; }
+    .hero h1 { margin: 12px 0 19px; font-size: clamp(3.2rem, 6vw, 5.2rem); letter-spacing: -.045em; }
+    .hero h1 span { color: var(--pink); }
+    .hero-copy > p { max-width: 610px; margin-bottom: 25px; color: #4f5b6d; font-size: 1.08rem; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .static-note { margin: 14px 0 0; color: #687187; font-size: .78rem; }
+    .hero-art { position: relative; min-height: 410px; display: grid; place-items: center; }
+    .hero-orbit {
+      position: absolute;
+      width: min(360px, 85%);
+      aspect-ratio: 1;
+      border: 1px solid rgb(23 44 85 / 10%);
+      border-radius: 50%;
+    }
+    .hero-orbit::before, .hero-orbit::after {
+      position: absolute;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: var(--pink);
+      content: "";
+    }
+    .hero-orbit::before { top: 16%; right: 9%; }
+    .hero-orbit::after { bottom: 11%; left: 10%; width: 12px; height: 12px; background: #80bca2; }
+    .scoop-stack { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; transform: translateY(-7px); }
+    .hero-scoop {
+      width: 160px;
+      height: 150px;
+      overflow: hidden;
+      margin-bottom: -68px;
+      border-radius: 50%;
+      background: var(--white);
+      box-shadow: inset -10px -8px 0 rgb(0 0 0 / 5%), 0 6px 16px rgb(23 44 85 / 10%);
+    }
+    .hero-scoop img { width: 100%; height: 100%; object-fit: cover; }
+    .waffle-cone {
+      width: 142px;
+      height: 188px;
+      margin-top: 42px;
+      background:
+        repeating-linear-gradient(45deg, transparent 0 12px, rgb(126 73 31 / 26%) 12px 14px),
+        repeating-linear-gradient(-45deg, transparent 0 12px, rgb(126 73 31 / 24%) 12px 14px),
+        linear-gradient(125deg, #eab673, #bd7939);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      filter: drop-shadow(0 7px 4px rgb(92 54 22 / 20%));
+    }
+    .hero-sticker {
+      position: absolute;
+      right: 1%;
+      bottom: 5%;
+      display: grid;
+      width: 105px;
+      height: 105px;
+      place-content: center;
+      transform: rotate(9deg);
+      border: 2px dashed rgb(255 255 255 / 85%);
+      border-radius: 50%;
+      background: var(--navy);
+      box-shadow: var(--shadow);
+      color: var(--white);
+      font-size: .72rem;
+      font-weight: 800;
+      line-height: 1.3;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .featured-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .featured-card, .product-card, .flavour-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: 0 8px 28px rgb(23 44 85 / 7%);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .featured-card:hover, .product-card:hover, .flavour-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 34px rgb(23 44 85 / 13%);
+    }
+    .featured-image { height: 245px; display: grid; place-items: center; background: linear-gradient(135deg, var(--cream), var(--blush)); }
+    .featured-image img { width: 100%; height: 100%; object-fit: contain; }
+    .featured-copy { padding: 21px; }
+    .featured-copy h3 { margin: 5px 0 7px; font-size: 1.5rem; }
+    .featured-copy p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .section-link { margin: 29px 0 0; text-align: center; }
+    .text-link { font-weight: 700; }
+
+    .arrivals { background: #fff8f1; }
+    .arrival-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .arrival-card {
+      min-height: 180px;
+      padding: 22px;
+      border: 1px solid #f0e5da;
+      border-radius: 16px;
+      background: var(--white);
+    }
+    .arrival-card .arrival-icon { margin-bottom: 16px; font-size: 1.65rem; }
+    .arrival-card h3 { margin-bottom: 7px; font-family: var(--sans); font-size: 1rem; font-weight: 800; letter-spacing: 0; }
+    .arrival-card p { margin: 0 0 10px; color: var(--muted); font-size: .85rem; }
+    .arrival-card strong { color: var(--pink); }
+
+    .reasons-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .reason-card { padding: 25px 22px; border: 1px solid var(--line); border-radius: 17px; background: var(--white); text-align: center; }
+    .reason-icon { width: 58px; height: 58px; display: grid; place-items: center; margin: 0 auto 14px; border-radius: 50%; background: var(--blush); font-size: 1.55rem; }
+    .reason-card h3 { margin-bottom: 8px; font-family: var(--sans); font-size: 1rem; font-weight: 800; letter-spacing: 0; }
+    .reason-card p { margin: 0; color: var(--muted); font-size: .88rem; }
+
+    .category-section { padding-top: 20px; }
+    .category-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 17px; }
+    .category-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 23px;
+      border-radius: 18px;
+      background: var(--cream);
+      color: var(--ink);
+      transition: transform .2s ease;
+    }
+    .category-card:hover { transform: translateY(-4px); }
+    .category-card:nth-child(2) { background: var(--blush); }
+    .category-card:nth-child(3) { background: var(--mint); }
+    .category-card:nth-child(4) { background: #e9e8f7; }
+    .category-card .category-mark { position: absolute; top: 13px; right: 17px; opacity: .58; font-size: 2.8rem; }
+    .category-card strong { position: relative; color: var(--navy); font-size: 1.05rem; }
+    .category-card span { position: relative; color: #596579; font-size: .84rem; }
+    .category-card small { position: relative; margin-top: 9px; color: var(--pink); font-weight: 800; }
+
+    .collection-band { background: var(--navy); color: #e5e9f2; }
+    .collection-band .section-heading h2 { color: var(--white); }
+    .collection-band .section-heading p { color: #d3d9e8; }
+    .classic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 19px; }
+    .classic-card { overflow: hidden; border-radius: 17px; background: var(--white); color: var(--ink); text-align: center; }
+    .classic-card img { width: 100%; height: 230px; object-fit: contain; background: #fffdfa; }
+    .classic-card div { padding: 16px; }
+    .classic-card h3 { margin-bottom: 5px; font-family: var(--sans); font-size: 1.02rem; font-weight: 800; letter-spacing: 0; }
+    .classic-card p { margin: 0; color: var(--muted); font-size: .85rem; }
+    .collection-band .section-link { margin-top: 26px; }
+
+    .party-panel {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 28px;
+      padding: 34px 38px;
+      border: 1px solid #f0d7e1;
+      border-radius: 22px;
+      background: linear-gradient(115deg, var(--blush), #fffaf5 70%);
+    }
+    .party-panel h2 { margin: 8px 0 9px; font-size: clamp(1.8rem, 3vw, 2.5rem); }
+    .party-panel p { max-width: 690px; margin: 0; color: #5d6879; }
+
+    .flavour-section { background: #fffaf5; }
+    .flavour-tools { display: grid; grid-template-columns: minmax(220px, 1fr) auto; gap: 16px; align-items: center; margin-bottom: 24px; }
+    .search-field {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 15px;
+      border: 1px solid #dfe3e9;
+      border-radius: 12px;
+      background: var(--white);
+      color: var(--ink);
+      font-size: .93rem;
+    }
+    .filter-row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
+    .filter-btn {
+      min-height: 42px;
+      padding: 8px 13px;
+      border: 1px solid #dfe3e9;
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--navy);
+      cursor: pointer;
+      font-size: .8rem;
+      font-weight: 700;
+      transition: background .18s ease, color .18s ease, border-color .18s ease;
+    }
+    .filter-btn:hover, .filter-btn.active { border-color: var(--navy); background: var(--navy); color: var(--white); }
+    .results-line { min-height: 24px; margin: 0 0 13px; color: var(--muted); font-size: .84rem; }
+    .flavour-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 17px; }
+    .flavour-card { position: relative; display: flex; flex-direction: column; padding: 12px 14px 15px; }
+    .flavour-card.classic { border-color: #f0d9a8; }
+    .flavour-card.signature { border-color: #f2c7d7; }
+    .flavour-card.premium { border-color: #c9e6d6; background: linear-gradient(145deg, var(--white) 67%, #f0faf3); }
+    .flavour-image { width: 100%; height: 170px; object-fit: contain; }
+    .flavour-type { align-self: flex-start; margin: 3px 0 8px; padding: 4px 9px; border-radius: 999px; background: var(--blush); color: var(--pink); font-size: .66rem; font-weight: 800; }
+    .flavour-card.premium .flavour-type { background: #e1f3e8; color: #276650; }
+    .flavour-card h3 { margin-bottom: 5px; font-family: var(--sans); font-size: 1rem; font-weight: 800; letter-spacing: 0; }
+    .flavour-card p { flex: 1; margin: 0; color: var(--muted); font-size: .82rem; }
+    .flavour-card a { align-self: flex-start; margin-top: 10px; font-size: .78rem; font-weight: 800; }
+    .empty-state { grid-column: 1 / -1; padding: 30px; border: 1px dashed #dfe3e9; border-radius: 14px; color: var(--muted); text-align: center; }
+
+    .catalog-section { background: #fff; }
+    .catalog-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin: 0 auto 22px;
+      padding: 15px 18px;
+      border: 1px solid #eadfba;
+      border-radius: 13px;
+      background: #fff9e9;
+      color: #675a36;
+      font-size: .86rem;
+    }
+    .catalog-notice strong { color: #54451f; }
+    .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 19px; }
+    .product-card { display: flex; flex-direction: column; }
+    .product-preview {
+      position: relative;
+      height: 192px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--cream), var(--blush));
+    }
+    .product-preview img { width: 100%; height: 100%; object-fit: contain; }
+    .product-preview .preview-prompt { max-width: 170px; color: #7b8490; font-size: .82rem; text-align: center; }
+    .product-category {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 10px;
+      border: 1px solid rgb(255 255 255 / 70%);
+      border-radius: 999px;
+      background: rgb(255 255 255 / 91%);
+      color: var(--navy);
+      font-size: .68rem;
+      font-weight: 800;
+    }
+    .product-content { flex: 1; display: flex; flex-direction: column; padding: 19px; }
+    .product-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .product-title h3 { font-family: var(--sans); font-size: 1rem; font-weight: 800; letter-spacing: 0; }
+    .product-price { flex: 0 0 auto; color: var(--pink); font-size: 1.04rem; font-weight: 800; }
+    .product-description { min-height: 45px; margin: 8px 0 12px; color: var(--muted); font-size: .83rem; }
+    .product-content label { margin: 7px 0 4px; color: #596579; font-size: .76rem; font-weight: 700; }
+    .product-select {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 10px;
+      border: 1px solid #dfe3e9;
+      border-radius: 9px;
+      background: var(--white);
+      color: var(--ink);
+      font-size: .81rem;
+    }
+    .product-details { margin-top: 12px; border-top: 1px solid var(--line); }
+    .product-details summary { padding: 10px 0 2px; color: var(--navy); cursor: pointer; font-size: .79rem; font-weight: 800; }
+    .product-details p { margin: 4px 0 8px; color: var(--muted); font-size: .76rem; }
+    .product-details ul { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 9px; padding: 0; list-style: none; }
+    .product-details li { padding: 4px 7px; border-radius: 8px; background: #f6f7f8; color: #596579; font-size: .7rem; }
+    .display-only { margin-top: auto; padding-top: 13px; color: #737c89; font-size: .74rem; }
+    .category-empty { grid-column: 1 / -1; padding: 22px; color: var(--muted); text-align: center; }
+
+    .gallery-section { background: #fff8f1; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 190px; gap: 13px; }
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      padding: 0;
+      border: 0;
+      border-radius: 15px;
+      background: var(--white);
+      cursor: zoom-in;
+    }
+    .gallery-item:nth-child(1), .gallery-item:nth-child(6) { grid-row: span 2; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-caption {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 26px 13px 12px;
+      background: linear-gradient(transparent, rgb(23 44 85 / 74%));
+      color: var(--white);
+      font-size: .84rem;
+      font-weight: 700;
+      text-align: left;
+    }
+    .lightbox {
+      width: min(780px, calc(100% - 28px));
+      max-width: 780px;
+      padding: 14px;
+      border: 0;
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: 0 24px 80px rgb(0 0 0 / 35%);
+    }
+    .lightbox::backdrop { background: rgb(15 25 44 / 76%); backdrop-filter: blur(3px); }
+    .lightbox img { width: 100%; max-height: 72vh; border-radius: 11px; object-fit: contain; background: #fffdfa; }
+    .lightbox-caption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 3px 1px; color: var(--navy); font-weight: 700; }
+    .lightbox-close { width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--blush); color: var(--navy); cursor: pointer; font-size: 1.15rem; }
+
+    .about-section { background: #fff; }
+    .about-story { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 55px; }
+    .about-copy h2 { margin: 9px 0 16px; font-size: clamp(2rem, 3.8vw, 3rem); }
+    .about-copy p { color: #596579; }
+    .about-image { position: relative; overflow: hidden; min-height: 380px; border-radius: 22px; background: #eff8e9; }
+    .about-image img { width: 100%; height: 100%; min-height: 380px; object-fit: contain; }
+    .about-image span { position: absolute; right: 15px; bottom: 15px; padding: 10px 15px; border-radius: 999px; background: var(--white); color: var(--pink); font-family: var(--serif); font-size: 1.1rem; box-shadow: var(--shadow); }
+    .values-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 38px; }
+    .value-card { padding: 25px; border: 1px solid var(--line); border-radius: 16px; background: #fffdfa; }
+    .value-card h3 { margin: 7px 0 8px; font-size: 1.45rem; }
+    .value-card p { margin: 0; color: var(--muted); }
+    .promise-panel { margin-top: 24px; padding: 29px; border-radius: 18px; background: var(--navy); color: #e5e9f2; }
+    .promise-panel h2 { margin: 7px 0 22px; color: var(--white); font-size: 2rem; }
+    .promise-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .promise-grid div { display: flex; flex-direction: column; gap: 4px; padding: 14px; border: 1px solid rgb(255 255 255 / 15%); border-radius: 12px; }
+    .promise-grid b { color: var(--white); font-size: .88rem; }
+    .promise-grid span { color: #cbd4e4; font-size: .78rem; }
+
+    .contact-section { background: #fffaf5; }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 24px; align-items: start; }
+    .contact-info { padding: 28px; border-radius: 18px; background: var(--navy); color: #e5e9f2; }
+    .contact-info h2 { margin: 8px 0 11px; color: var(--white); font-size: 2.2rem; }
+    .contact-info > p { color: #d3d9e8; }
+    .contact-detail { display: flex; gap: 13px; margin-top: 22px; }
+    .contact-icon { width: 42px; height: 42px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; background: rgb(255 255 255 / 12%); font-size: 1.2rem; }
+    .contact-detail div { display: flex; flex-direction: column; }
+    .contact-detail strong { color: var(--white); font-size: .87rem; }
+    .contact-detail span:last-child { color: #d3d9e8; font-size: .85rem; }
+    .contact-form-card { padding: 28px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); }
+    .contact-form-card h3 { margin-bottom: 6px; font-size: 1.8rem; }
+    .contact-form-card > p { color: var(--muted); font-size: .86rem; }
+    .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 11px 13px; }
+    .contact-form label { display: block; margin-bottom: 4px; color: #596579; font-size: .78rem; font-weight: 700; }
+    .contact-form .full { grid-column: 1 / -1; }
+    .contact-form input, .contact-form select, .contact-form textarea, .newsletter-form input {
+      width: 100%;
+      min-height: 43px;
+      padding: 10px 12px;
+      border: 1px solid #dfe3e9;
+      border-radius: 9px;
+      background: var(--white);
+      color: var(--ink);
+      font-size: .86rem;
+    }
+    .contact-form textarea { min-height: 110px; resize: vertical; }
+    .contact-form button { justify-self: start; }
+    .form-status { min-height: 24px; margin: 0; color: #675a36 !important; }
+
+    .newsletter { padding: 55px 0; background: var(--navy); color: var(--white); }
+    .newsletter-inner { display: grid; grid-template-columns: 1fr minmax(320px, .75fr); align-items: center; gap: 32px; }
+    .newsletter h2 { margin: 6px 0 8px; color: var(--white); font-size: clamp(2rem, 3vw, 2.8rem); }
+    .newsletter-copy p { max-width: 570px; margin: 0; color: #d3d9e8; }
+    .newsletter .eyebrow { color: #f6a4bf; }
+    .newsletter-form { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .newsletter-form input { min-height: 48px; border: 0; border-radius: 999px; padding-inline: 17px; }
+    .newsletter-form button { white-space: nowrap; }
+    .newsletter-form .form-status { grid-column: 1 / -1; color: #fce7ef !important; font-size: .78rem; }
+
+    .site-footer { padding: 46px 0 0; background: #101f3e; color: #d5dced; }
+    .footer-grid { display: grid; grid-template-columns: 1.3fr .8fr .9fr; gap: 38px; padding-bottom: 33px; }
+    .footer-brand { width: 180px; margin-bottom: 14px; padding: 8px; border-radius: 10px; background: var(--white); }
+    .footer-grid h3 { margin-bottom: 11px; color: #ffb3d1; font-family: var(--sans); font-size: .87rem; font-weight: 800; letter-spacing: .02em; }
+    .footer-grid p { max-width: 390px; margin: 0; color: #c5cede; font-size: .83rem; }
+    .footer-links { display: grid; gap: 6px; }
+    .footer-links a { width: fit-content; color: #d5dced; font-size: .83rem; }
+    .footer-links a:hover { color: #ffb3d1; }
+    .copyright { padding: 16px 0; border-top: 1px solid rgb(255 255 255 / 13%); color: #bcc7d9; font-size: .78rem; text-align: center; }
+    .back-to-top {
+      position: fixed;
+      z-index: 12;
+      right: 20px;
+      bottom: 20px;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 8px 22px rgb(23 44 85 / 20%);
+      color: var(--white);
+      cursor: pointer;
+      font-size: 1.2rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .back-to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .skip-link { position: absolute; z-index: 50; top: 8px; left: 8px; transform: translateY(-160%); padding: 9px 13px; border-radius: 8px; background: var(--navy); color: var(--white); }
+    .skip-link:focus { transform: translateY(0); }
+
+    @media (max-width: 1000px) {
+      .nav-wrap { min-height: 84px; }
+      .brand { width: 170px; }
+      .main-nav a { padding-inline: 9px; font-size: .82rem; }
+      .hero-inner { gap: 20px; }
+      .flavour-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .category-grid, .reasons-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .arrival-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 620px); }
+      .section { padding: 64px 0; }
+      .nav-wrap { min-height: 78px; }
+      .brand { width: 158px; }
+      .menu-toggle { display: grid; }
+      .main-nav {
+        position: absolute;
+        top: calc(100% - 1px);
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 4px;
+        padding: 12px 18px 18px;
+        border-top: 1px solid #f1f1ef;
+        background: var(--white);
+        box-shadow: 0 14px 20px rgb(23 44 85 / 10%);
+      }
+      .main-nav.open { display: flex; flex-direction: column; }
+      .main-nav a { padding: 11px 14px; font-size: .9rem; }
+      .main-nav .nav-flavours { text-align: center; }
+      .hero { min-height: unset; }
+      .hero-inner { grid-template-columns: 1fr; gap: 0; padding-block: 54px 25px; text-align: center; }
+      .hero-copy { margin-inline: auto; }
+      .hero h1 { font-size: clamp(3rem, 11vw, 4.5rem); }
+      .hero-copy > p { margin-inline: auto; font-size: 1rem; }
+      .hero-actions { justify-content: center; }
+      .hero-art { min-height: 330px; }
+      .hero-scoop { width: 135px; height: 128px; margin-bottom: -58px; }
+      .waffle-cone { width: 120px; height: 158px; margin-top: 36px; }
+      .hero-sticker { right: 5%; bottom: 3%; width: 83px; height: 83px; font-size: .62rem; }
+      .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .featured-card:last-child { display: none; }
+      .flavour-tools { grid-template-columns: 1fr; }
+      .filter-row { justify-content: flex-start; }
+      .flavour-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+      .flavour-image { height: 145px; }
+      .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 155px; }
+      .about-story, .contact-grid { grid-template-columns: 1fr; gap: 26px; }
+      .about-image, .about-image img { min-height: 310px; }
+      .newsletter-inner { grid-template-columns: 1fr; gap: 20px; }
+      .footer-grid { grid-template-columns: 1.2fr 1fr; gap: 26px; }
+      .footer-grid > div:first-child { grid-column: 1 / -1; }
+      .party-panel { grid-template-columns: 1fr; padding: 27px; }
+      .party-panel .btn { justify-self: start; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: calc(100% - 30px); }
+      .section { padding: 53px 0; }
+      .section-heading { margin-bottom: 25px; }
+      .hero-inner { padding-top: 43px; }
+      .hero h1 { font-size: 3rem; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { width: 100%; }
+      .hero-art { min-height: 285px; }
+      .hero-scoop { width: 116px; height: 110px; margin-bottom: -50px; }
+      .waffle-cone { width: 104px; height: 135px; margin-top: 32px; }
+      .hero-sticker { right: 0; bottom: 1%; }
+      .featured-grid, .classic-grid, .catalog-grid { grid-template-columns: 1fr; }
+      .featured-card:last-child { display: block; }
+      .featured-image { height: 220px; }
+      .arrival-grid, .category-grid, .reasons-grid, .values-grid, .promise-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flavour-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .flavour-card { padding: 9px 10px 12px; }
+      .flavour-image { height: 118px; }
+      .flavour-card h3 { font-size: .89rem; }
+      .flavour-card p { font-size: .76rem; }
+      .flavour-type { font-size: .59rem; }
+      .filter-row { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+      .filter-btn { padding-inline: 7px; font-size: .72rem; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 145px; gap: 9px; }
+      .gallery-item:nth-child(1), .gallery-item:nth-child(6) { grid-row: span 1; }
+      .contact-form { grid-template-columns: 1fr; }
+      .contact-form .full { grid-column: auto; }
+      .newsletter-form { grid-template-columns: 1fr; }
+      .newsletter-form button { width: 100%; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 22px 14px; }
+      .footer-brand { width: 155px; }
+      .reason-card { padding: 19px 13px; }
+      .reason-card h3 { font-size: .9rem; }
+      .reason-card p { font-size: .79rem; }
+      .promise-grid div { padding: 11px; }
+      .back-to-top { right: 12px; bottom: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-wrap">
+      <a class="brand" href="#home" aria-label="JONMELT Creamery home">
+        <img src="assets/logo.png" alt="JONMELT Creamery">
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="main-nav" aria-expanded="false">
+        <span aria-hidden="true">☰</span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#flavours">Flavours</a>
+        <a href="#about">About Us</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-flavours" href="#flavours">See all flavours</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">Small-batch joy from Negros</span>
+          <h1 id="hero-title">Creamy. Melty.<br><span>Happy Ka Gyud!</span></h1>
+          <p>Small-batch ice cream made fresh every day in Escalante City, with carabao milk, coconut and fruit from Negros farms.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#shop">Order now <span aria-hidden="true">→</span></a>
+            <a class="btn btn-dark" href="#flavours">See our 24 flavours</a>
+          </div>
+          <p class="static-note">Browsing only: online ordering and checkout are not available on this static website.</p>
+        </div>
+        <div class="hero-art" aria-label="A cone with Carabao Milk Vanilla, Strawberry, and Buko Pandan scoops">
+          <div class="hero-orbit" aria-hidden="true"></div>
+          <div class="scoop-stack" aria-hidden="true">
+            <div class="hero-scoop"><img src="assets/flavours/carabao_milk_vanilla.png" alt=""></div>
+            <div class="hero-scoop"><img src="assets/flavours/strawberry.png" alt=""></div>
+            <div class="hero-scoop"><img src="assets/flavours/buko_pandan.png" alt=""></div>
+            <div class="waffle-cone"></div>
+          </div>
+          <div class="hero-sticker" aria-hidden="true">Made fresh<br>in Escalante</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="featured-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">From our little creamery</span>
+          <h2 id="featured-title">A taste of JONMELT</h2>
+          <p>Discover small-batch flavours made with ingredients from Negros.</p>
+        </div>
+        <div class="featured-grid" id="featured-flavours"></div>
+        <p class="section-link"><a class="btn btn-outline" href="#flavours">Explore all 24 flavours <span aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+
+    <section class="section arrivals" aria-labelledby="arrivals-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Fresh from the creamery</span>
+          <h2 id="arrivals-title">New arrivals</h2>
+          <p>Freshly made treats and celebration favourites from the original JONMELT catalog.</p>
+        </div>
+        <div class="arrival-grid" id="new-arrivals"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="why-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">A little local joy in every scoop</span>
+          <h2 id="why-title">Why Negrenses love JONMELT</h2>
+          <p>Made with care, rooted in Escalante, and here to make everyday moments sweeter.</p>
+        </div>
+        <div class="reasons-grid">
+          <article class="reason-card"><div class="reason-icon" aria-hidden="true">🥛</div><h3>Real carabao milk</h3><p>No imported milk powder. We use fresh carabao milk and young coconut from local farms.</p></article>
+          <article class="reason-card"><div class="reason-icon" aria-hidden="true">🍨</div><h3>Made fresh daily</h3><p>Every batch is churned each morning from 6:00 to 9:00 am, then hardened and served.</p></article>
+          <article class="reason-card"><div class="reason-icon" aria-hidden="true">₱</div><h3>Pocket-friendly</h3><p>Treats start at just ₱10, so students and families can enjoy ice cream every day.</p></article>
+          <article class="reason-card"><div class="reason-icon" aria-hidden="true">🎉</div><h3>Party carts</h3><p>Birthdays, fiestas and weddings: a cart with a server and two flavours of your choice.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section category-section" aria-labelledby="category-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Something for every kind of treat</span>
+          <h2 id="category-title">Shop by category</h2>
+          <p>From an everyday scoop to a party cart, find the JONMELT treat for your moment.</p>
+        </div>
+        <div class="category-grid" id="category-links"></div>
+      </div>
+    </section>
+
+    <section class="section collection-band" aria-labelledby="classic-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Familiar and timeless</span>
+          <h2 id="classic-title">Our Classic Collection</h2>
+          <p>Three local favourites to start your JONMELT story.</p>
+        </div>
+        <div class="classic-grid" id="classic-flavours"></div>
+        <p class="section-link"><a class="btn" href="#flavours">Explore all flavours</a></p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Party orders">
+      <div class="wrap">
+        <div class="party-panel">
+          <div>
+            <span class="eyebrow">Birthdays, fiestas and weddings</span>
+            <h2>Planning a celebration?</h2>
+            <p>Party carts include a server for three hours, two flavours, cones and cups. The original catalog also includes a mid-size party tub. Event booking and delivery are not available on this static site.</p>
+          </div>
+          <a class="btn" href="#shop">View party options <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section flavour-section" id="flavours" aria-labelledby="flavours-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">A world of flavour, made in Negros</span>
+          <h2 id="flavours-title">Meet your next favourite.</h2>
+          <p>Classic Collection: familiar and timeless. Signature Collection: unique and special. Premium Collection: high-quality, international-inspired flavours.</p>
+          <p class="static-note">Single scoops from ₱40 in the original catalog.</p>
+        </div>
+        <div class="flavour-tools">
+          <label class="sr-only" for="flavour-search">Search flavours or ingredients</label>
+          <input class="search-field" id="flavour-search" type="search" placeholder="Search a flavour or ingredient..." autocomplete="off">
+          <div class="filter-row" role="group" aria-label="Filter flavours by collection">
+            <button class="filter-btn active" type="button" data-flavour-filter="All" aria-pressed="true">All 24</button>
+            <button class="filter-btn" type="button" data-flavour-filter="Classic Collection" aria-pressed="false">Classic</button>
+            <button class="filter-btn" type="button" data-flavour-filter="Signature Collection" aria-pressed="false">Signature</button>
+            <button class="filter-btn" type="button" data-flavour-filter="Premium Collection" aria-pressed="false">Premium</button>
+          </div>
+        </div>
+        <p class="results-line" id="flavour-results" aria-live="polite"></p>
+        <div class="flavour-grid" id="flavour-grid"></div>
+      </div>
+    </section>
+
+    <section class="section catalog-section" id="shop" aria-labelledby="shop-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Small-batch, locally made</span>
+          <h2 id="shop-title">Find your new favourite.</h2>
+          <p>Browse the original product catalog, categories, prices, sizes, and available add-ons.</p>
+        </div>
+        <div class="catalog-notice" role="note">
+          <span aria-hidden="true">ℹ️</span>
+          <div><strong>Static catalog preview.</strong> Product selections and prices are for browsing only. Cart, checkout, pickup, delivery, and order processing require the original PHP service and are not enabled here.</div>
+        </div>
+        <div class="flavour-tools">
+          <label class="sr-only" for="product-search">Search products or categories</label>
+          <input class="search-field" id="product-search" type="search" placeholder="Search products or categories..." autocomplete="off">
+          <div class="filter-row" role="group" aria-label="Filter products by category">
+            <button class="filter-btn active" type="button" data-product-filter="All" aria-pressed="true">All products</button>
+            <button class="filter-btn" type="button" data-product-filter="Budget" aria-pressed="false">Budget</button>
+            <button class="filter-btn" type="button" data-product-filter="Scoops" aria-pressed="false">Scoops</button>
+            <button class="filter-btn" type="button" data-product-filter="Take-home" aria-pressed="false">Take-home</button>
+            <button class="filter-btn" type="button" data-product-filter="Party" aria-pressed="false">Party</button>
+          </div>
+        </div>
+        <p class="results-line" id="product-results" aria-live="polite"></p>
+        <div class="catalog-grid" id="product-grid"></div>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">A little eye candy</span>
+          <h2 id="gallery-title">From our flavour gallery</h2>
+          <p>Real JONMELT flavour images from the original project. Select a scoop to take a closer look.</p>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="about-story">
+          <div class="about-copy">
+            <span class="eyebrow">Our roots are right here</span>
+            <h2 id="about-title">Made with heart in Negros.</h2>
+            <p>It is hot in Escalante City almost the whole year, yet there were few good choices for something cold. Store freezers carried the same factory flavours, and party orders had to come from Bacolod, about 95 km away. JONMELT Creamery was started to change that: fresh, small-batch ice cream, made right here.</p>
+            <p>We make our ice cream every day with carabao milk, fresh coconut and fruit from Negros farms. Each flavour celebrates the ingredients and warmth of our community.</p>
+          </div>
+          <div class="about-image">
+            <img src="assets/flavours/buko_pandan.png" alt="Buko Pandan ice cream made with young coconut, pandan leaf, and carabao milk" loading="lazy">
+            <span>Small batch. Big heart.</span>
+          </div>
+        </div>
+        <div class="values-grid">
+          <article class="value-card">
+            <span class="eyebrow">Our mission</span>
+            <h3>Good ice cream for everyone.</h3>
+            <p>To make fresh, creamy ice cream from local milk and fruit, at a price every Negrense family can afford.</p>
+          </article>
+          <article class="value-card">
+            <span class="eyebrow">Our vision</span>
+            <h3>A Negros favourite, shared widely.</h3>
+            <p>By 2030, JONMELT Creamery will be the best-known homegrown ice cream brand in Negros Occidental.</p>
+          </article>
+        </div>
+        <div class="promise-panel">
+          <span class="eyebrow">The JONMELT promise</span>
+          <h2>Local goodness in every scoop.</h2>
+          <div class="promise-grid">
+            <div><b>Fresh every day</b><span>Churned each morning</span></div>
+            <div><b>Local ingredients</b><span>Carabao milk, coconut and fruit</span></div>
+            <div><b>Fair prices</b><span>Everyday treats from ₱10</span></div>
+            <div><b>Quality checked</b><span>Care in every batch</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">We'd love to hear from you</span>
+          <h2 id="contact-title">Let's talk ice cream.</h2>
+          <p>For party orders, reseller inquiries, feedback, or a visit to the creamery.</p>
+        </div>
+        <div class="contact-grid">
+          <aside class="contact-info">
+            <span class="eyebrow">Get in touch</span>
+            <h2>We’re here to help.</h2>
+            <p>Our team in Escalante City will be happy to welcome you.</p>
+            <div class="contact-detail">
+              <span class="contact-icon" aria-hidden="true">📍</span>
+              <div><strong>Visit the creamery</strong><span>Escalante City Poblacion,<br>Negros Occidental</span></div>
+            </div>
+            <div class="contact-detail">
+              <span class="contact-icon" aria-hidden="true">🕒</span>
+              <div><strong>Opening hours</strong><span>Daily, 10:00 am–9:00 pm</span></div>
+            </div>
+            <div class="contact-detail">
+              <span class="contact-icon" aria-hidden="true">💳</span>
+              <div><strong>Payment methods</strong><span>Cash, GCash and Maya</span></div>
+            </div>
+          </aside>
+          <div class="contact-form-card">
+            <h3>Business inquiries</h3>
+            <p>Have a party, reseller, or general inquiry? This static preview cannot send messages. Please visit the creamery in Escalante City.</p>
+            <form class="contact-form" id="inquiry-form">
+              <div>
+                <label for="contact-name">Your name</label>
+                <input id="contact-name" name="name" autocomplete="name" required>
+              </div>
+              <div>
+                <label for="contact-email">Email</label>
+                <input id="contact-email" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div class="full">
+                <label for="contact-topic">Topic</label>
+                <select id="contact-topic" name="topic">
+                  <option>General</option>
+                  <option>Party order</option>
+                  <option>Reseller inquiry</option>
+                  <option>Feedback</option>
+                </select>
+              </div>
+              <div class="full">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" required></textarea>
+              </div>
+              <button class="btn" type="submit">Preview inquiry</button>
+              <p class="form-status full" id="inquiry-status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter" aria-labelledby="newsletter-title">
+      <div class="wrap newsletter-inner">
+        <div class="newsletter-copy">
+          <span class="eyebrow">A little sweetness in your inbox</span>
+          <h2 id="newsletter-title">Get the latest scoop.</h2>
+          <p>Hear about new flavours, seasonal treats, and party specials from JONMELT.</p>
+        </div>
+        <form class="newsletter-form" id="newsletter-form">
+          <label class="sr-only" for="newsletter-email">Email address</label>
+          <input id="newsletter-email" name="email" type="email" placeholder="Your email address" autocomplete="email" required>
+          <button class="btn" type="submit">Subscribe</button>
+          <p class="form-status" id="newsletter-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a href="#home" aria-label="JONMELT Creamery home"><img class="footer-brand" src="assets/logo.png" alt="JONMELT Creamery"></a>
+        <p>Creamy. Melty. Happy Ka Gyud!<br>Small-batch ice cream from Escalante City, Negros Occidental.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#shop">Shop</a>
+          <a href="#flavours">Flavours</a>
+          <a href="#about">About Us</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <div>
+        <h3>Visit us</h3>
+        <p>Escalante City Poblacion<br>Open daily, 10:00 am to 9:00 pm<br>We accept Cash, GCash and Maya.</p>
+      </div>
+    </div>
+    <div class="copyright"><div class="wrap">© JONMELT Creamery. All rights reserved.</div></div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Flavour image viewer">
+    <img id="lightbox-image" alt="">
+    <div class="lightbox-caption"><span id="lightbox-caption"></span><button class="lightbox-close" type="button" aria-label="Close image viewer">×</button></div>
+  </dialog>
+  <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
+
+  <script>
+    "use strict";
+    const flavourData = [
+      { name: "Buko Pandan", collection: "Classic Collection", description: "Young coconut, pandan leaf, carabao milk", image: "buko_pandan.png" },
+      { name: "Strawberry", collection: "Classic Collection", description: "Strawberry purée, cream", image: "strawberry.png" },
+      { name: "Carabao Milk Vanilla", collection: "Classic Collection", description: "Fresh carabao milk, vanilla", image: "carabao_milk_vanilla.png" },
+      { name: "Roseberry Bliss", collection: "Signature Collection", description: "Strawberry, raspberry and rose petals", image: "roseberry_bliss.png" },
+      { name: "Golden Quince", collection: "Signature Collection", description: "Sweet quince fruit", image: "golden_quince.png" },
+      { name: "Citrus Garden", collection: "Signature Collection", description: "Grapefruit and rosemary", image: "citrus_garden.png" },
+      { name: "Purple Velvet", collection: "Signature Collection", description: "Blackcurrant and lavender", image: "purple_velvet.png" },
+      { name: "Chai Dream", collection: "Signature Collection", description: "Milk tea, cinnamon and cardamom", image: "chai_dream.png" },
+      { name: "Berry Yogurt Swirl", collection: "Signature Collection", description: "Blueberry and raspberry", image: "berry_yogurt_swirl.png" },
+      { name: "Vanilla Pear Crumble", collection: "Signature Collection", description: "Pear and vanilla biscuit", image: "vanilla_pear_crumble.png" },
+      { name: "Saffron Pistachio", collection: "Signature Collection", description: "Saffron and roasted pistachio", image: "saffron_pistachio.png" },
+      { name: "Royal Spumoni", collection: "Signature Collection", description: "Pistachio, cherry and chocolate", image: "royal_spumoni.png" },
+      { name: "Matcha Dream", collection: "Premium Collection", description: "Japanese matcha green tea", image: "matcha_dream.png" },
+      { name: "Choco Stracciatella", collection: "Premium Collection", description: "Milk ice cream with fine chocolate flakes", image: "choco_stracciatella.png" },
+      { name: "Pistachio Bliss", collection: "Premium Collection", description: "Roasted pistachio", image: "pistachio_bliss.png" },
+      { name: "Black Sesame Magic", collection: "Premium Collection", description: "Roasted black sesame", image: "black_sesame_magic.png" },
+      { name: "Sakura Delight", collection: "Premium Collection", description: "Cherry blossom (sakura)", image: "sakura_delight.png" },
+      { name: "Golden Saffron", collection: "Premium Collection", description: "Saffron", image: "golden_saffron.png" },
+      { name: "Honeycomb Crunch", collection: "Premium Collection", description: "Honey and crunchy honeycomb toffee", image: "honeycomb_crunch.png" },
+      { name: "Dulce Caramel", collection: "Premium Collection", description: "Dulce de leche caramel", image: "dulce_caramel.png" },
+      { name: "Belgian Chocolate", collection: "Premium Collection", description: "Belgian chocolate", image: "belgian_chocolate.png" },
+      { name: "French Vanilla", collection: "Premium Collection", description: "Rich French-style vanilla custard", image: "french_vanilla.png" },
+      { name: "Cookies & Cream", collection: "Premium Collection", description: "Chocolate cookies and cream", image: "cookies_cream.png" },
+      { name: "Blueberry Cheesecake", collection: "Premium Collection", description: "Blueberry and cheesecake pieces", image: "blueberry_cheesecake.png" }
+    ];
+
+    const productData = [
+      { name: "Small plastic pack", category: "Budget", price: 10, flavours: 1 },
+      { name: "Medium plastic pack", category: "Budget", price: 15, flavours: 1 },
+      { name: "Large plastic pack", category: "Budget", price: 20, flavours: 1 },
+      { name: "Cornetto-style cone", category: "Budget", price: 25, flavours: 1 },
+      { name: "Regular cup", category: "Budget", price: 30, flavours: 1 },
+      { name: "Single scoop (cone or cup)", category: "Scoops", price: 40, flavours: 1 },
+      { name: "Double scoop", category: "Scoops", price: 50, flavours: 2 },
+      { name: "Half-pint", category: "Take-home", price: 140, flavours: 1 },
+      { name: "Pint (473 ml)", category: "Take-home", price: 180, flavours: 1 },
+      { name: "1-litre tub", category: "Take-home", price: 240, flavours: 1 },
+      { name: "Tub (1.5 litres)", category: "Take-home", price: 420, flavours: 1 },
+      { name: "Mid-size party tub", category: "Party", price: 350, flavours: 1 },
+      { name: "Party cart (2 flavours, with server, 3 hours)", category: "Party", price: 3500, flavours: 2, description: "Party cart with a server for 3 hours, two flavours, cones and cups. Book online for delivery to your event venue." }
+    ];
+    const addOns = [
+      ["Chocolate chips", 15], ["Sprinkles", 10], ["Crushed Oreo", 20],
+      ["Caramel sauce", 15], ["Marshmallows", 15], ["Chopped nuts", 20]
+    ];
+    const imageBase = "assets/flavours/";
+    const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+    const peso = value => "₱" + Number(value).toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const categoryInfo = {
+      Budget: { title: "Student and Budget", description: "Packs, cones and cups for everyday treats", icon: "🍧" },
+      Scoops: { title: "Scoops", description: "Single and double scoops, cone or cup", icon: "🍦" },
+      "Take-home": { title: "Pints and Tubs", description: "Half-pint to 1.5-litre tubs for the family", icon: "🥡" },
+      Party: { title: "Party Orders", description: "Party tubs and carts with a server", icon: "🎉" }
+    };
+
+    function renderFeatured() {
+      const classics = flavourData.filter(flavour => flavour.collection === "Classic Collection");
+      document.getElementById("featured-flavours").innerHTML = classics.map(flavour => `
+        <article class="featured-card">
+          <div class="featured-image"><img src="${imageBase + flavour.image}" alt="${escapeHTML(flavour.name)} ice cream cone" loading="lazy"></div>
+          <div class="featured-copy"><span class="eyebrow">Classic Collection</span><h3>${escapeHTML(flavour.name)}</h3><p>${escapeHTML(flavour.description)}</p></div>
+        </article>`).join("");
+      document.getElementById("classic-flavours").innerHTML = classics.map(flavour => `
+        <article class="classic-card">
+          <img src="${imageBase + flavour.image}" alt="${escapeHTML(flavour.name)} ice cream cone" loading="lazy">
+          <div><h3>${escapeHTML(flavour.name)}</h3><p>${escapeHTML(flavour.description)}</p></div>
+        </article>`).join("");
+    }
+
+    function renderArrivals() {
+      const arrivals = productData.slice(-4).reverse();
+      const icons = ["🎉", "🍨", "🥡", "🥡"];
+      document.getElementById("new-arrivals").innerHTML = arrivals.map((product, index) => `
+        <article class="arrival-card">
+          <div class="arrival-icon" aria-hidden="true">${icons[index]}</div>
+          <h3>${escapeHTML(product.name)}</h3>
+          <p>${escapeHTML(product.description || product.category + " made fresh in small batches.")}</p>
+          <strong>From ${peso(product.price)}</strong>
+        </article>`).join("");
+    }
+
+    function renderCategories() {
+      const order = ["Budget", "Scoops", "Take-home", "Party"];
+      document.getElementById("category-links").innerHTML = order.map(category => {
+        const info = categoryInfo[category];
+        const products = productData.filter(product => product.category === category);
+        const minPrice = Math.min(...products.map(product => product.price));
+        return `<a class="category-card" href="#shop" data-jump-category="${escapeHTML(category)}">
+          <span class="category-mark" aria-hidden="true">${info.icon}</span>
+          <strong>${escapeHTML(info.title)}</strong><span>${escapeHTML(info.description)}</span>
+          <small>From ${peso(minPrice)}</small></a>`;
+      }).join("");
+      document.querySelectorAll("[data-jump-category]").forEach(link => link.addEventListener("click", () => {
+        setProductFilter(link.dataset.jumpCategory);
+      }));
+    }
+
+    let activeFlavourFilter = "All";
+    function renderFlavours() {
+      const term = document.getElementById("flavour-search").value.trim().toLowerCase();
+      const visible = flavourData.filter(flavour => {
+        const categoryMatch = activeFlavourFilter === "All" || flavour.collection === activeFlavourFilter;
+        const textMatch = (flavour.name + " " + flavour.description + " " + flavour.collection).toLowerCase().includes(term);
+        return categoryMatch && textMatch;
+      });
+      document.getElementById("flavour-results").textContent = `Showing ${visible.length} of ${flavourData.length} flavours`;
+      document.getElementById("flavour-grid").innerHTML = visible.length ? visible.map(flavour => {
+        const collectionClass = flavour.collection.startsWith("Classic") ? "classic" :
+          flavour.collection.startsWith("Signature") ? "signature" : "premium";
+        return `<article class="flavour-card ${collectionClass}">
+          <img class="flavour-image" src="${imageBase + flavour.image}" alt="${escapeHTML(flavour.name)} ice cream cone" loading="lazy">
+          <span class="flavour-type">${escapeHTML(flavour.collection)}</span>
+          <h3>${escapeHTML(flavour.name)}</h3>
+          <p>${escapeHTML(flavour.description)}</p>
+          <a href="#shop" data-flavour-preview="${escapeHTML(flavour.name)}">View in catalog →</a>
+        </article>`;
+      }).join("") : `<p class="empty-state">No flavours match that search. Try another flavour or ingredient.</p>`;
+      document.querySelectorAll("[data-flavour-preview]").forEach(link => link.addEventListener("click", () => {
+        document.getElementById("product-search").value = "";
+        renderProducts();
+        const firstSelect = document.querySelector("#product-grid .product-card select.flavour-select");
+        if (firstSelect) {
+          firstSelect.value = link.dataset.flavourPreview;
+          firstSelect.dispatchEvent(new Event("change"));
+        }
+      }));
+    }
+
+    let activeProductFilter = "All";
+    function setProductFilter(category) {
+      activeProductFilter = category;
+      document.querySelectorAll("[data-product-filter]").forEach(button => {
+        const isActive = button.dataset.productFilter === category;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+      });
+      renderProducts();
+    }
+
+    function productOptionsMarkup(product, index) {
+      const flavourSelects = Array.from({ length: product.flavours }, (_, flavourIndex) => `
+        <label for="product-${index}-flavour-${flavourIndex}">${product.flavours > 1 ? `Flavour ${flavourIndex + 1}` : "Choose a flavour"}</label>
+        <select class="product-select flavour-select" id="product-${index}-flavour-${flavourIndex}" aria-label="Preview flavour for ${escapeHTML(product.name)}">
+          <option value="">Select a flavour to preview</option>
+          ${flavourData.map(flavour => `<option value="${escapeHTML(flavour.name)}">${escapeHTML(flavour.name)}</option>`).join("")}
+        </select>`).join("");
+      const sizes = product.category === "Budget" || product.category === "Scoops"
+        ? [["Small", 0], ["Medium", 0], ["Large", 20]]
+        : product.category === "Take-home"
+          ? [["Regular", 0], ["Family", 100]]
+          : [["Standard", 0]];
+      return `${flavourSelects}
+        <label for="product-${index}-size">Size / option</label>
+        <select class="product-select size-select" id="product-${index}-size" aria-label="Size for ${escapeHTML(product.name)}">
+          ${sizes.map(([name, adjustment]) => `<option value="${escapeHTML(name)}" data-adjustment="${adjustment}">${escapeHTML(name)}${adjustment ? ` (+${peso(adjustment)})` : ""}</option>`).join("")}
+        </select>`;
+    }
+
+    function renderProducts() {
+      const term = document.getElementById("product-search").value.trim().toLowerCase();
+      const visible = productData.map((product, index) => ({ product, index })).filter(({ product }) => {
+        const categoryMatch = activeProductFilter === "All" || product.category === activeProductFilter;
+        const searchMatch = (product.name + " " + product.category + " " + (product.description || "")).toLowerCase().includes(term);
+        return categoryMatch && searchMatch;
+      });
+      document.getElementById("product-results").textContent = `Showing ${visible.length} of ${productData.length} products`;
+      document.getElementById("product-grid").innerHTML = visible.length ? visible.map(({ product, index }) => `
+        <article class="product-card" data-product-name="${escapeHTML(product.name)}" data-product-category="${escapeHTML(product.category)}">
+          <div class="product-preview">
+            <span class="preview-prompt">Choose a flavour below to preview its original image</span>
+            <img class="product-preview-image" alt="" hidden loading="lazy">
+            <span class="product-category">${escapeHTML(product.category)}</span>
+          </div>
+          <div class="product-content">
+            <div class="product-title"><h3>${escapeHTML(product.name)}</h3><span class="product-price">${peso(product.price)}</span></div>
+            <p class="product-description">${escapeHTML(product.description || product.category + " made fresh in small batches.")}</p>
+            ${productOptionsMarkup(product, index)}
+            <details class="product-details">
+              <summary>Sizes and add-ons</summary>
+              <p>${product.category === "Budget" || product.category === "Scoops"
+                ? "Small or Medium (no adjustment); Large (+₱20)."
+                : product.category === "Take-home"
+                  ? "Regular (no adjustment); Family (+₱100)."
+                  : "Standard option."}</p>
+              <p>Available add-ons:</p>
+              <ul>${addOns.map(([name, fee]) => `<li>${escapeHTML(name)} +${peso(fee)}</li>`).join("")}</ul>
+            </details>
+            <p class="display-only">Display-only — ordering is unavailable on this static site.</p>
+          </div>
+        </article>`).join("") : `<p class="category-empty">No products match your search. Try another name or category.</p>`;
+
+      document.querySelectorAll(".product-card").forEach(card => {
+        const selects = card.querySelectorAll(".flavour-select");
+        selects.forEach(select => select.addEventListener("change", () => {
+          const chosen = Array.from(selects).map(item => item.value).find(Boolean);
+          const flavour = flavourData.find(item => item.name === chosen);
+          const image = card.querySelector(".product-preview-image");
+          const prompt = card.querySelector(".preview-prompt");
+          if (flavour) {
+            image.src = imageBase + flavour.image;
+            image.alt = flavour.name + " ice cream cone";
+            image.hidden = false;
+            prompt.hidden = true;
+          } else {
+            image.hidden = true;
+            image.removeAttribute("src");
+            prompt.hidden = false;
+          }
+        }));
+        const sizeSelect = card.querySelector(".size-select");
+        sizeSelect.addEventListener("change", () => {
+          const product = productData.find(item => item.name === card.dataset.productName);
+          const adjustment = Number(sizeSelect.selectedOptions[0].dataset.adjustment || 0);
+          card.querySelector(".product-price").textContent = peso(product.price + adjustment);
+        });
+      });
+    }
+
+    function renderGallery() {
+      const galleryNames = [
+        "Roseberry Bliss", "Buko Pandan", "Citrus Garden", "Chai Dream",
+        "Purple Velvet", "Pistachio Bliss", "Strawberry", "Honeycomb Crunch"
+      ];
+      document.getElementById("gallery-grid").innerHTML = galleryNames.map(name => {
+        const flavour = flavourData.find(item => item.name === name);
+        return `<button class="gallery-item" type="button" data-gallery-image="${imageBase + flavour.image}" data-gallery-name="${escapeHTML(flavour.name)}" aria-label="View ${escapeHTML(flavour.name)} image">
+          <img src="${imageBase + flavour.image}" alt="${escapeHTML(flavour.name)} ice cream cone" loading="lazy">
+          <span class="gallery-caption">${escapeHTML(flavour.name)}</span>
+        </button>`;
+      }).join("");
+    }
+
+    renderFeatured();
+    renderArrivals();
+    renderCategories();
+    renderFlavours();
+    renderProducts();
+    renderGallery();
+
+    document.getElementById("flavour-search").addEventListener("input", renderFlavours);
+    document.querySelectorAll("[data-flavour-filter]").forEach(button => button.addEventListener("click", () => {
+      activeFlavourFilter = button.dataset.flavourFilter;
+      document.querySelectorAll("[data-flavour-filter]").forEach(item => {
+        const isActive = item === button;
+        item.classList.toggle("active", isActive);
+        item.setAttribute("aria-pressed", String(isActive));
+      });
+      renderFlavours();
+    }));
+    document.getElementById("product-search").addEventListener("input", renderProducts);
+    document.querySelectorAll("[data-product-filter]").forEach(button => button.addEventListener("click", () => setProductFilter(button.dataset.productFilter)));
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const mainNav = document.getElementById("main-nav");
+    function closeMenu() {
+      mainNav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation menu");
+    }
+    menuToggle.addEventListener("click", () => {
+      const willOpen = !mainNav.classList.contains("open");
+      mainNav.classList.toggle("open", willOpen);
+      menuToggle.setAttribute("aria-expanded", String(willOpen));
+      menuToggle.setAttribute("aria-label", willOpen ? "Close navigation menu" : "Open navigation menu");
+    });
+    mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMenu();
+    });
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightbox-image");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+    document.getElementById("gallery-grid").addEventListener("click", event => {
+      const item = event.target.closest("[data-gallery-image]");
+      if (!item) return;
+      lightboxImage.src = item.dataset.galleryImage;
+      lightboxImage.alt = item.dataset.galleryName + " ice cream cone";
+      lightboxCaption.textContent = item.dataset.galleryName;
+      lightbox.showModal();
+    });
+    document.querySelector(".lightbox-close").addEventListener("click", () => lightbox.close());
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) lightbox.close();
+    });
+
+    const backToTop = document.querySelector(".back-to-top");
+    window.addEventListener("scroll", () => backToTop.classList.toggle("visible", window.scrollY > 500), { passive: true });
+    backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    document.getElementById("inquiry-form").addEventListener("submit", event => {
+      event.preventDefault();
+      document.getElementById("inquiry-status").textContent = "This is a static preview. Your inquiry was not sent or stored.";
+    });
+    document.getElementById("newsletter-form").addEventListener("submit", event => {
+      event.preventDefault();
+      document.getElementById("newsletter-status").textContent = "Newsletter signup is not connected on this static site. Your email was not saved.";
+    });
+
+    const navLinks = Array.from(mainNav.querySelectorAll('a[href^="#"]'));
+    const navSections = navLinks.map(link => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+    if ("IntersectionObserver" in window) {
+      const navObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach(link => {
+            if (link.getAttribute("href") === "#" + entry.target.id) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+          });
+        });
+      }, { rootMargin: "-30% 0px -60% 0px" });
+      navSections.forEach(section => navObserver.observe(section));
+    }
+  </script>
+</body>
+</html>

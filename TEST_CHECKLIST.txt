@@ -1,0 +1,36 @@
+JONMELT XAMPP TEST CHECKLIST
+
+SETUP
+[ ] Start Apache and MySQL from the XAMPP Control Panel.
+[ ] Import database.sql into phpMyAdmin. Confirm the starter branch, delivery area, products, and flavours exist.
+[ ] Import database.sql a second time. Confirm existing customer accounts and orders remain and no duplicate seed products, branches, or zones are created.
+[ ] Sign in as admin@jonmelt.com with the starter password, then change it.
+[ ] Set real delivery fees and configure payment details before taking live orders.
+[ ] Add/edit/hide a topping in Admin > Products; confirm only available toppings appear in the shop.
+
+CUSTOMER
+[ ] Register a customer, sign in, and update profile/contact details.
+[ ] Save, set default, and remove a delivery address.
+[ ] Add/remove a catalog item from the wishlist.
+[ ] Add multiple products/flavours to the cart; confirm unavailable branch stock cannot be added.
+[ ] Select multiple toppings/add-ons and confirm each option's fee appears in the cart and order total.
+[ ] Try an invalid and a valid promotion code; confirm minimum-order and free-delivery rules.
+[ ] Place a pickup order and a delivery order with a valid future schedule and pinned address.
+[ ] Confirm empty cart, missing contact number, past schedule, invalid delivery area, and insufficient stock are rejected.
+[ ] Upload a valid GCash/Maya receipt, replace a rejected receipt, and check the notification center.
+[ ] Confirm GCash/Maya orders stay Unpaid until a receipt is uploaded, then show Awaiting verification in the order and payment record.
+[ ] Track status updates, test out-for-delivery progress, and submit a review after a completed order.
+
+ADMIN
+[ ] Add/edit/hide a branch, delivery area, fee, minimum, and free-delivery threshold.
+[ ] Adjust stock for a branch; verify pending reservations prevent stock from being reduced below reserved quantities.
+[ ] Check low-stock alerts and inventory history.
+[ ] Confirm an order and verify stock is deducted once; cancel a confirmed order and verify stock is restored once.
+[ ] Verify/reject a receipt and record a cash payment; confirm payment and status changes create customer notifications.
+[ ] Confirm completion is blocked until payment is verified; complete the order and inspect loyalty points and ledger.
+[ ] Cancel an eligible order with redeemed points and confirm the points are returned.
+[ ] Create/disable a promotion and review the sales reports by date, branch, fulfillment, and promo code.
+[ ] Print an order and review customer, address, schedule, item, fee, discount, and total details.
+
+PAYMENT LIMITATIONS
+GCash/Maya receipt checks are manual. No payment gateway, email, or SMS provider is configured. Process any required refund for a verified manual payment outside the app.
